@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW YORK CITY | OFFICIAL GANG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Be+Vietnam+Pro:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --red:#ff202b;
+ --dark:#050505;
+ --panel:#111;
+ --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--dark);
+ color:white;
+ font-family:'Be Vietnam Pro',sans-serif;
+ overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* PARTICLES */
+#particles{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:50;
+}
+
+/* CINEMATIC INTRO */
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:200;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ linear-gradient(#0009,#000e),
+ url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=2000") center/cover;
+ transition:1.2s;
+}
+#intro.hide{
+ opacity:0;
+ visibility:hidden;
+ transform:scale(1.15);
+}
+.intro-content{padding:20px;animation:cinematic 1.5s ease}
+.intro-logo{
+ font-family:Orbitron;
+ font-size:clamp(65px,15vw,140px);
+ font-weight:900;
+ color:var(--red);
+ text-shadow:0 0 30px red,0 0 80px #ff202b88;
+ animation:glow 2s infinite alternate;
+}
+.intro-sub{
+ letter-spacing:7px;
+ font-size:12px;
+ color:#ddd;
+ margin:15px 0 35px;
+}
+.enter{
+ border:1px solid var(--red);
+ background:#ff202b;
+ color:white;
+ padding:18px 45px;
+ font-weight:900;
+ letter-spacing:4px;
+ transition:.3s;
+ box-shadow:0 0 30px #ff202b77;
+}
+.enter:hover{
+ background:white;
+ color:black;
+ transform:scale(1.08);
+}
+
+/* NAVBAR */
+nav{
+ position:fixed;
+ z-index:100;
+ top:0;
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:20px 7%;
+ background:#050505e8;
+ border-bottom:1px solid #ff202b44;
+ backdrop-filter:blur(15px);
+}
+.brand{
+ font-family:Orbitron;
+ font-size:18px;
+ font-weight:900;
+ color:var(--red);
+}
+.nav-links{display:flex;gap:25px}
+.nav-links a{
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+ transition:.3s;
+}
+.nav-links a:hover{color:var(--red)}
+.music-control{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.music-btn{
+ background:#ff202b18;
+ border:1px solid var(--red);
+ color:white;
+ padding:10px 14px;
+ font-size:11px;
+ font-weight:bold;
+}
+.music-btn:hover{background:var(--red)}
+#volume{width:65px;accent-color:var(--red)}
+
+@media(max-width:750px){
+ nav{padding:14px 4%;flex-wrap:wrap;gap:12px}
+ .brand{font-size:14px}
+ .nav-links{order:3;width:100%;justify-content:center;gap:17px}
+ .nav-links a{font-size:9px}
+ .music-control{gap:5px}
+ #volume{width:45px}
+}
+
+/* HERO */
+.hero{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:150px 20px 80px;
+ background:
+ linear-gradient(180deg,#0005,#050505),
+ url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=2000") center/cover fixed;
+}
+.hero-content{max-width:900px;animation:cinematic 1.5s ease}
+.badge{
+ display:inline-block;
+ border:1px solid var(--red);
+ color:var(--red);
+ padding:10px 20px;
+ font-size:11px;
+ letter-spacing:5px;
+ margin-bottom:25px;
+}
+.hero h1{
+ font-family:Orbitron;
+ font-size:clamp(45px,10vw,110px);
+ font-weight:900;
+ line-height:1.1;
+ text-shadow:0 0 35px #ff202b88;
+}
+.hero h1 span{display:block;color:var(--red)}
+.hero p{
+ max-width:650px;
+ margin:25px auto;
+ color:#ccc;
+ line-height:2;
+ font-size:14px;
+}
+.main-btn{
+ display:inline-block;
+ padding:17px 35px;
+ background:var(--red);
+ color:white;
+ font-weight:900;
+ letter-spacing:2px;
+ border:1px solid var(--red);
+ transition:.3s;
+}
+.main-btn:hover{
+ background:white;
+ color:black;
+ transform:translateY(-5px);
+ box-shadow:0 0 30px red;
+}
+
+/* 3D LOGO */
+.logo-section{
+ padding:90px 20px;
+ text-align:center;
+ background:linear-gradient(#080808,#100303,#080808);
+}
+.logo-3d{
+ width:190px;
+ height:190px;
+ margin:35px auto;
+ border:3px solid var(--red);
+ border-radius:25px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:Orbitron;
+ font-size:55px;
+ font-weight:900;
+ color:white;
+ background:linear-gradient(145deg,#350000,#090909);
+ box-shadow:0 0 35px #ff202b66,inset 0 0 35px #ff202b22;
+ transform-style:preserve-3d;
+ animation:rotateLogo 8s linear infinite;
+}
+.logo-3d span{
+ color:var(--red);
+ text-shadow:0 0 20px red;
+}
+@keyframes rotateLogo{
+ 0%{transform:rotateY(0) rotateX(10deg)}
+ 50%{transform:rotateY(180deg) rotateX(-10deg)}
+ 100%{transform:rotateY(360deg) rotateX(10deg)}
+}
+
+/* GENERAL SECTIONS */
+section{padding:95px 7%}
+.heading{text-align:center;margin-bottom:50px}
+.heading small{
+ color:var(--red);
+ letter-spacing:5px;
+ font-family:Orbitron;
+ font-size:11px;
+}
+.heading h2{
+ font-family:Orbitron;
+ font-size:clamp(24px,5vw,42px);
+ margin-top:15px;
+}
+.heading h2 span{color:var(--red)}
+.description{
+ max-width:850px;
+ text-align:center;
+ margin:auto;
+ color:#aaa;
+ font-size:14px;
+ line-height:2.1;
+}
+
+/* RULES */
+.rules{background:linear-gradient(#080808,#120505,#080808)}
+.rule-grid{
+ max-width:1150px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
+}
+.rule{
+ padding:25px;
+ background:linear-gradient(135deg,#191919,#090909);
+ border:1px solid #ffffff15;
+ border-left:3px solid var(--red);
+ transition:.35s;
+}
+.rule:hover{
+ transform:translateY(-6px);
+ border-color:var(--red);
+ box-shadow:0 10px 30px #ff202b22;
+}
+.rule b{
+ display:block;
+ font-family:Orbitron;
+ font-size:23px;
+ color:var(--red);
+ margin-bottom:10px;
+}
+.rule h3{font-size:14px;margin-bottom:10px}
+.rule p{font-size:12px;color:#aaa;line-height:1.9}
+
+/* MEMBERS */
+.members{background:#080808}
+.member-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ max-width:1100px;
+ margin:auto;
+ gap:22px;
+}
+.member{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(145deg,#191919,#090909);
+ border:1px solid #ffffff19;
+ transition:.4s;
+}
+.member:hover{
+ transform:translateY(-10px);
+ border-color:var(--red);
+ box-shadow:0 0 30px #ff202b22;
+}
+.avatar{
+ width:95px;
+ height:95px;
+ margin:0 auto 20px;
+ border-radius:50%;
+ border:2px solid var(--red);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:38px;
+ background:radial-gradient(circle,#4c0808,#080808);
+ box-shadow:0 0 20px #ff202b44;
+}
+.rank{
+ display:inline-block;
+ color:var(--red);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:3px;
+ border:1px solid #ff202b66;
+ padding:7px 13px;
+ margin-bottom:15px;
+}
+.member h3{font-family:Orbitron;font-size:16px}
+.member p{font-size:12px;color:#777;margin-top:10px}
+
+/* MESSAGE */
+.message{
+ text-align:center;
+ background:
+ linear-gradient(#080808e8,#080808f2),
+ url("https://images.unsplash.com/photo-1496588152823-86ff7695e68f?w=1800") center/cover;
+}
+.message .slogan{
+ color:white;
+ font-size:clamp(16px,3vw,25px);
+ font-weight:900;
+ line-height:2;
+ text-shadow:0 0 15px #ff202b66;
+}
+.message .slogan span{color:var(--red)}
+.message p{
+ max-width:650px;
+ margin:25px auto;
+ color:#aaa;
+ line-height:2;
+ font-size:13px;
+}
+
+/* AGREEMENT */
+.agreement{
+ max-width:750px;
+ margin:auto;
+ padding:40px 25px;
+ text-align:center;
+ background:#111;
+ border:1px solid #ff202b66;
+ box-shadow:0 0 35px #ff202b12;
+}
+.agreement p{
+ color:#aaa;
+ font-size:13px;
+ line-height:2;
+ margin:15px 0 25px;
+}
+.agree-btn{
+ padding:17px 25px;
+ border:1px solid var(--red);
+ background:var(--red);
+ color:white;
+ font-weight:900;
+ letter-spacing:1px;
+ transition:.3s;
+}
+.agree-btn:hover{background:white;color:black}
+.agree-btn:disabled{
+ background:#333;
+ border-color:#555;
+ color:#aaa;
+ cursor:default;
+}
+#agree-status{
+ margin-top:20px;
+ font-size:12px;
+ color:#aaa;
+}
+
+/* FOOTER */
+footer{
+ padding:50px 20px;
+ text-align:center;
+ background:#030303;
+ border-top:1px solid #ff202b44;
+}
+footer h2{
+ font-family:Orbitron;
+ color:var(--red);
+ letter-spacing:3px;
+}
+footer p{
+ color:#666;
+ font-size:11px;
+ line-height:2;
+ margin-top:15px;
+}
+
+/* ANIMATION */
+.reveal{
+ opacity:0;
+ transform:translateY(35px);
+ transition:.8s ease;
+}
+.reveal.active{
+ opacity:1;
+ transform:translateY(0);
+}
+@keyframes cinematic{
+ from{opacity:0;transform:scale(1.08) translateY(20px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes glow{
+ from{text-shadow:0 0 20px red}
+ to{text-shadow:0 0 60px red,0 0 100px #ff202b}
+}
+@media(max-width:750px){
+ .rule-grid{grid-template-columns:1fr}
+ .member-grid{grid-template-columns:1fr}
+ section{padding:75px 5%}
+ .logo-3d{width:150px;height:150px;font-size:45px}
+}
+</style>
+</head>
+
+<body class="locked">
+
+<canvas id="particles"></canvas>
+
+<!-- CINEMATIC INTRO -->
+<div id="intro">
+ <div class="intro-content">
+  <div class="intro-logo">NYC</div>
+  <div class="intro-sub">WELCOME TO NEW YORK CITY</div>
+  <button class="enter" onclick="enterCity()">ENTER THE CITY</button>
+  <p style="margin-top:25px;color:#aaa;font-size:10px;letter-spacing:2px">
+   LOYALTY • RESPECT • BROTHERHOOD
+  </p>
+ </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+ <div class="brand">🗽 NEW YORK CITY</div>
+
+ <div class="nav-links">
+  <a href="#home">HOME</a>
+  <a href="#rules">RULES</a>
+  <a href="#members">MEMBERS</a>
+  <a href="#join">JOIN US</a>
+ </div>
+
+ <div class="music-control">
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">♫ MUSIC OFF</button>
+  <input id="volume" type="range" min="0" max="1" step=".05" value=".25" title="Âm lượng">
+ </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="badge">OFFICIAL GANG COMMUNITY</div>
+  <h1>NEW YORK <span>CITY</span></h1>
+  <p>
+   🔥 NEW YORK CITY XIN CHÀO TẤT CẢ ANH EM! 🔥
+   <br><br>
+   Chào mừng bạn đã chính thức đặt chân vào NEW YORK CITY.
+   Đây không chỉ là một gang, mà còn là nơi hội tụ những người
+   chơi có kỹ năng, tinh thần đồng đội và sự đoàn kết.
+  </p>
+  <a href="#rules" class="main-btn">EXPLORE THE RULES ↓</a>
+ </div>
+</header>
+
+<!-- 3D LOGO -->
+<section class="logo-section">
+ <div class="heading reveal">
+  <small>THE IDENTITY OF OUR GANG</small>
+  <h2>OUR <span>IDENTITY</span></h2>
+ </div>
+ <div class="logo-3d"><span>NY</span>C</div>
+ <p class="description">
+  NEW YORK CITY – Một cái tên, một tập thể, một gia đình.
+  Chúng ta cùng xây dựng danh dự bằng sự trung thành và kỷ luật.
+ </p>
+</section>
+
+<!-- RULES -->
+<section class="rules" id="rules">
+ <div class="heading reveal">
+  <small>DISCIPLINE • LOYALTY • RESPECT</small>
+  <h2>📜 GANG <span>RULES</span></h2>
+ </div>
+
+ <div class="rule-grid">
+  <div class="rule reveal"><b>01</b><h3>🤝 TRUNG THÀNH</h3><p>Nghiêm cấm phản bội đồng đội, bán đứng thành viên trong gang.</p></div>
+  <div class="rule reveal"><b>02</b><h3>🔥 HỖ TRỢ ĐỒNG ĐỘI</h3><p>Khi gang xảy ra giao tranh, thành viên phải hỗ trợ đồng đội trong khả năng của mình.</p></div>
+  <div class="rule reveal"><b>03</b><h3>⚔️ KHÔNG TỰ Ý GÂY CHIẾN</h3><p>Không được tự ý gây chiến với gang khác khi chưa có sự cho phép của quản lý.</p></div>
+  <div class="rule reveal"><b>04</b><h3>🚫 NO HACK / CHEAT</h3><p>Nghiêm cấm sử dụng hack, cheat, tool gian lận hoặc bug game để giành lợi thế.</p></div>
+  <div class="rule reveal"><b>05</b><h3>🛡️ TÔN TRỌNG THÀNH VIÊN</h3><p>Không được cố tình bắn nhầm, phá game hoặc gây khó dễ cho thành viên cùng gang.</p></div>
+  <div class="rule reveal"><b>06</b><h3>🎖️ TUÂN THEO CHỈ HUY</h3><p>Khi tham gia combat, phải nghe theo sự chỉ huy của Leader hoặc người được phân công.</p></div>
+  <div class="rule reveal"><b>07</b><h3>🔒 BẢO MẬT THÔNG TIN</h3><p>Không được tiết lộ vị trí, chiến thuật hoặc thông tin nội bộ của gang cho đối thủ.</p></div>
+  <div class="rule reveal"><b>08</b><h3>💬 KHÔNG GÂY WAR NỘI BỘ</h3><p>Nghiêm cấm xúc phạm, gây war hoặc khiêu khích thành viên trong gang.</p></div>
+  <div class="rule reveal"><b>09</b><h3>❤️ TINH THẦN ĐỒNG ĐỘI</h3><p>Phải hỗ trợ nhau và không bỏ mặc đồng đội vô lý khi tham gia hoạt động của gang.</p></div>
+  <div class="rule reveal"><b>10</b><h3>⚠️ HÌNH THỨC XỬ LÝ</h3><p>Vi phạm sẽ bị nhắc nhở, cảnh cáo hoặc khai trừ khỏi gang tùy theo mức độ.</p></div>
+ </div>
+</section>
+
+<!-- MEMBERS -->
+<section class="members" id="members">
+ <div class="heading reveal">
+  <small>THE PEOPLE BEHIND NYC</small>
+  <h2>OUR <span>MEMBERS</span></h2>
+ </div>
+
+ <div class="member-grid">
+  <div class="member reveal">
+   <div class="avatar">👑</div>
+   <div class="rank">FOUNDER / LEADER</div>
+   <h3>YOUR NAME</h3>
+   <p>Người đứng đầu NEW YORK CITY</p>
+  </div>
+
+  <div class="member reveal">
+   <div class="avatar">🦁</div>
+   <div class="rank">CO-LEADER</div>
+   <h3>YOUR NAME</h3>
+   <p>Người hỗ trợ điều hành gang</p>
+  </div>
+
+  <div class="member reveal">
+   <div class="avatar">🔥</div>
+   <div class="rank">MEMBER</div>
+   <h3>YOUR NAME</h3>
+   <p>Thành viên NEW YORK CITY</p>
+  </div>
+ </div>
+
+ <p class="description" style="margin-top:35px">
+  Danh sách thành viên chính thức của NEW YORK CITY.
+  Hãy thay YOUR NAME bằng tên Roblox của từng người.
+ </p>
+</section>
+
+<!-- MESSAGE -->
+<section class="message">
+ <div class="heading reveal">
+  <small>THE NYC SPIRIT</small>
+  <h2>MESSAGE FROM <span>THE LEADER</span></h2>
+ </div>
+
+ <div class="slogan reveal">
+  ĐOÀN KẾT LÀ <span>SỨC MẠNH</span><br>
+  KỶ LUẬT LÀ <span>DANH DỰ</span><br>
+  ĐỒNG ĐỘI LÀ <span>ƯU TIÊN</span>
+ </div>
+
+ <p class="reveal">
+  Không cần bạn là người chơi giỏi nhất, chỉ cần bạn biết tôn trọng
+  đồng đội, giữ chữ tín và chiến đấu có trách nhiệm.
+  <br><br>
+  🗽 NEW YORK CITY – ONE GANG, ONE FAMILY!
+ </p>
+</section>
+
+<!-- AGREEMENT -->
+<section id="join">
+ <div class="heading reveal">
+  <small>YOUR JOURNEY STARTS HERE</small>
+  <h2>JOIN <span>THE FAMILY</span></h2>
+ </div>
+
+ <div class="agreement reveal">
+  <div style="font-size:45px">🗽</div>
+  <h2 style="font-family:Orbitron;font-size:20px;margin-top:15px">
+   NEW YORK CITY
+  </h2>
+  <p>
+   Bằng việc xác nhận bên dưới, bạn xác nhận đã đọc,
+   hiểu và đồng ý tuân thủ toàn bộ 10 nội quy của gang.
+   Hãy giữ danh dự, tôn trọng đồng đội và có trách nhiệm
+   với mọi hành động của mình.
+  </p>
+
+  <button class="agree-btn" id="agreeBtn" onclick="agreeRules()">
+   ✓ ĐÃ ĐỌC VÀ ĐỒNG Ý NỘI QUY
+  </button>
+
+  <div id="agree-status">
+   Bạn chưa xác nhận nội quy.
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <h2>🗽 NEW YORK CITY 🗽</h2>
+ <p>
+  ONE GANG • ONE FAMILY • ONE DESTINY
+  <br>
+  © 2026 NEW YORK CITY GANG COMMUNITY
+  <br>
+  BUILT WITH LOYALTY & RESPECT ❤️
+ </p>
+</footer>
+
+<script>
+/* INTRO */
+function enterCity(){
+ document.getElementById('intro').classList.add('hide');
+ document.body.classList.remove('locked');
+}
+
+/* MUSIC - ORIGINAL CINEMATIC SYNTH */
+let audioCtx;
+let master;
+let musicOn=false;
+let musicTimer;
+let noteIndex=0;
+
+const notes=[55,65.41,73.42,82.41,65.41,55,49,73.42];
+
+function playNote(){
+ if(!musicOn || !audioCtx)return;
+
+ const now=audioCtx.currentTime;
+ const freq=notes[noteIndex%notes.length];
+ noteIndex++;
+
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ const filter=audioCtx.createBiquadFilter();
+
+ osc.type='triangle';
+ osc.frequency.value=freq;
+ filter.type='lowpass';
+ filter.frequency.value=180;
+
+ gain.gain.setValueAtTime(0,now);
+ gain.gain.linearRampToValueAtTime(.22,now+.08);
+ gain.gain.exponentialRampToValueAtTime(.001,now+1.8);
+
+ osc.connect(filter);
+ filter.connect(gain);
+ gain.connect(master);
+
+ osc.start(now);
+ osc.stop(now+1.9);
+
+ // Low cinematic pulse
+ const bass=audioCtx.createOscillator();
+ const bg=audioCtx.createGain();
+ bass.type='sine';
+ bass.frequency.value=55;
+ bg.gain.setValueAtTime(.09,now);
+ bg.gain.exponentialRampToValueAtTime(.001,now+.35);
+ bass.connect(bg);
+ bg.connect(master);
+ bass.start(now);
+ bass.stop(now+.4);
+}
+
+async function toggleMusic(){
+ const btn=document.getElementById('musicBtn');
+
+ if(!audioCtx){
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  master=audioCtx.createGain();
+  master.gain.value=Number(document.getElementById('volume').value);
+  master.connect(audioCtx.destination);
+ }
+
+ if(audioCtx.state==='suspended') await audioCtx.resume();
+
+ musicOn=!musicOn;
+
+ if(musicOn){
+  btn.textContent='♫ MUSIC ON';
+  playNote();
+  musicTimer=setInterval(playNote,650);
+ }else{
+  btn.textContent='♫ MUSIC OFF';
+  clearInterval(musicTimer);
+ }
+}
+
+document.getElementById('volume').addEventListener('input',e=>{
+ if(master)master.gain.value=Number(e.target.value);
+});
+
+/* AGREEMENT */
+function agreeRules(){
+ localStorage.setItem('nyc_rules_accepted','true');
+ const btn=document.getElementById('agreeBtn');
+ const status=document.getElementById('agree-status');
+
+ btn.textContent='✓ ĐÃ XÁC NHẬN';
+ btn.disabled=true;
+ status.textContent='❤️ Cảm ơn bạn! Chào mừng đến với NEW YORK CITY!';
+ status.style.color='#ff4040';
+}
+
+if(localStorage.getItem('nyc_rules_accepted')==='true'){
+ document.getElementById('agreeBtn').textContent='✓ ĐÃ XÁC NHẬN';
+ document.getElementById('agreeBtn').disabled=true;
+ document.getElementById('agree-status').textContent='❤️ Bạn đã xác nhận nội quy trước đó!';
+}
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('active');
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* RED FIRE PARTICLES */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let particles=[];
+
+function resize(){
+ canvas.width=window.innerWidth*devicePixelRatio;
+ canvas.height=window.innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+window.addEventListener('resize',resize);
+resize();
+
+class Particle{
+ constructor(){
+  this.reset(true);
+ }
+ reset(initial=false){
+  this.x=Math.random()*window.innerWidth;
+  this.y=initial?Math.random()*window.innerHeight:window.innerHeight+10;
+  this.size=Math.random()*2.5+.5;
+  this.speed=Math.random()*1.5+.5;
+  this.drift=(Math.random()-.5)*1.2;
+  this.alpha=Math.random()*.7+.2;
+  this.life=0;
+  this.maxLife=150+Math.random()*200;
+ }
+ update(){
+  this.y-=this.speed;
+  this.x+=this.drift+Math.sin(this.life*.025)*.35;
+  this.life++;
+  if(this.y<-10||this.life>this.maxLife)this.reset();
+ }
+ draw(){
+  ctx.save();
+  ctx.globalAlpha=this.alpha*(1-this.life/this.maxLife);
+  ctx.shadowBlur=15;
+  ctx.shadowColor='#ff202b';
+  ctx.fillStyle=Math.random()>.3?'#ff3434':'#ff8b42';
+  ctx.beginPath();
+  ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+ }
+}
+
+for(let i=0;i<90;i++)particles.push(new Particle());
+
+function animate(){
+ ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+ particles.forEach(p=>{
+  p.update();
+  p.draw();
+ });
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
+# Site
